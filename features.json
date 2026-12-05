@@ -1,0 +1,49 @@
+{
+  "$comment": "今動いていて、消えたら困る機能の一覧（正本: https://github.com/kimito-link/web-ios-android/blob/main/docs/ai-rules/11_NO_REGRESSION.md）。修正のたびに check-features-alive.mjs が全部そろっているか確かめる。新しい機能を作ったらここに足す。消すときは外して PR 本文に「消してよい: 機能名（理由）」を書く。",
+  "features": [
+    {
+      "name": "トップ画面（ロレックス応募補助アプリ）",
+      "anchors": [
+        { "file": "src/app/layout.tsx", "contains": "ロレックス応募補助アプリ" },
+        { "file": "src/app/page.tsx", "contains": "<LandingHero" }
+      ]
+    },
+    {
+      "name": "表参道専用の応募手順",
+      "anchors": [
+        { "file": "src/app/page.tsx", "contains": "<StepsPanel />" },
+        { "file": "src/components/StepsPanel.tsx", "contains": "export function StepsPanel" }
+      ]
+    },
+    {
+      "name": "個人情報をワンタップでコピー",
+      "anchors": [
+        { "file": "src/app/page.tsx", "contains": "<CopyPanel profile={state.profile} />" },
+        { "file": "src/components/CopyPanel.tsx", "contains": "export function CopyPanel" },
+        { "file": "src/lib/useClipboard.ts", "contains": "export function useClipboard" }
+      ]
+    },
+    {
+      "name": "応募履歴の記録と重複応募の警告",
+      "anchors": [
+        { "file": "src/app/page.tsx", "contains": "<HistoryPanel" },
+        { "file": "src/app/page.tsx", "contains": "<ApplicationEditor" },
+        { "file": "src/lib/duplicate.ts", "contains": "export function findActiveDuplicate" }
+      ]
+    },
+    {
+      "name": "入力した情報と履歴を端末に保存",
+      "anchors": [
+        { "file": "src/lib/storage.ts", "contains": "export function saveProfile" },
+        { "file": "src/lib/storage.ts", "contains": "export function saveApplications" }
+      ]
+    },
+    {
+      "name": "予約メールを探す Gmail 検索補助",
+      "anchors": [
+        { "file": "src/app/page.tsx", "contains": "<GmailHelpPanel />" },
+        { "file": "src/components/GmailHelpPanel.tsx", "contains": "export function GmailHelpPanel" }
+      ]
+    }
+  ]
+}
