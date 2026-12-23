@@ -6,7 +6,8 @@
       "anchors": [
         { "file": "src/app/layout.tsx", "contains": "ロレックス応募補助アプリ" },
         { "file": "src/app/page.tsx", "contains": "<LandingHero" }
-      ]
+      ],
+      "smoke": [ { "path": "/", "contains": "ロレックス応募補助アプリ" } ]
     },
     {
       "name": "表参道専用の応募手順",
